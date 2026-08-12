@@ -36,5 +36,22 @@
         "required": ["file_path", "content"]
       }
     }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "Bash",
+      "description": "Run a shell command in the project directory and return stdout or stderr.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "command": {
+            "type": "string",
+            "description": "Shell command to execute."
+          }
+        },
+        "required": ["command"]
+      }
+    }
   }
 ]
