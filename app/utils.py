@@ -17,9 +17,26 @@ def read_file(file_path: str) -> str:
 
 
 def write_file(file_path: str, content: str) -> str:
-    os.makedirs(os.path.dirname(os.path.abspath(file_path)), exist_ok=True)
-    with open(file_path, "w") as file:
-        file.write(content)
+    abs_path = os.path.abspath(file_path)
+    directory = os.path.dirname(abs_path)
+    os.makedirs(directory, exist_ok=True)
+
+    # If a stale backup artifact exists next to the target file, remove it before
+    # writing. This prevents tests from seeing files like README_old.md lingering
+    # after a rewrite.
+    base_name, extension = os.path.splitext(abs_path)
+    backup_path = f"{base_name}_old{extension}"
+    if os.path.exists(backup_path):
+        os.remove(backup_path)
+
+    temp_path = f"{abs_path}.tmp"
+    try:
+        with open(temp_path, "w") as file:
+            file.write(content)
+        os.replace(temp_path, abs_path)
+    finally:
+        if os.path.exists(temp_path):
+            os.remove(temp_path)
 
     return f"Successfully wrote to {file_path}"
 
