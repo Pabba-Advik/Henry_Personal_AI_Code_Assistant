@@ -1,57 +1,64 @@
 [
-  {
-    "type": "function",
-    "function": {
-      "name": "Read",
-      "description": "Read the contents of a file from disk.",
-      "parameters": {
-        "type": "object",
-        "properties": {
-          "file_path": {
-            "type": "string",
-            "description": "Path to the file to read."
-          }
-        },
-        "required": ["file_path"]
-      }
-    }
-  },
-  {
-    "type": "function",
-    "function": {
-      "name": "Write",
-      "description": "Write content to a file on disk, creating parent directories if needed.",
-      "parameters": {
-        "type": "object",
-        "properties": {
-          "file_path": {
-            "type": "string",
-            "description": "Path to the destination file."
-          },
-          "content": {
-            "type": "string",
-            "description": "Content to write to the file."
-          }
-        },
-        "required": ["file_path", "content"]
-      }
-    }
-  },
-  {
-    "type": "function",
-    "function": {
-      "name": "Bash",
-      "description": "Run a shell command in the project directory and return stdout or stderr.",
-      "parameters": {
-        "type": "object",
-        "properties": {
-          "command": {
-            "type": "string",
-            "description": "Shell command to execute."
-          }
-        },
-        "required": ["command"]
-      }
-    }
-  }
+	{
+		"type": "function",
+		"function": {
+			"name": "Read",
+			"description": "Read the contents of a file from disk.",
+			"parameters": {
+				"type": "object",
+				"properties": {
+					"file_path": {
+						"type": "string",
+						"description": "Path to the file to read."
+					}
+				},
+				"required": [
+					"file_path"
+				]
+			}
+		}
+	},
+	{
+		"type": "function",
+		"function": {
+			"name": "Write",
+			"description": "Write content to a file on disk, creating parent directories if needed.",
+			"parameters": {
+				"type": "object",
+				"properties": {
+					"file_path": {
+						"type": "string",
+						"description": "Path to the destination file."
+					},
+					"content": {
+						"type": "string",
+						"description": "Content to write to the file."
+					}
+				},
+				"required": [
+					"file_path",
+					"content"
+				]
+			}
+		}
+	},
+	{
+		"type": "function",
+		"function": {
+			"name": "Bash",
+			"description": "Run a shell command in the project directory and return stdout or stderr.",
+			"parameters": {
+				"type": "object",
+				"properties": {
+					"command": {
+						"type": "string",
+						"description": "Shell command to execute."
+					}
+				},
+				"required": [
+					"command"
+				]
+			}
+		}
+	}
 ]

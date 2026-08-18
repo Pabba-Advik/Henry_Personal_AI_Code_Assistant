@@ -20,7 +20,10 @@ def main():
 
     client = OpenAI(api_key=API_KEY, base_url=BASE_URL)
     tools = get_tools()
-    messages: list[Any] = [{"role": "user", "content": args.p}]
+    messages: list[Any] = [
+        {"role": "system", "content": "You are Henry, an AI coding assistant with access to tools for reading, writing, and executing shell commands."},
+        {"role": "user", "content": args.p}
+    ]
 
     model = "anthropic/claude-haiku-4.5"
 
