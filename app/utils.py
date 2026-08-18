@@ -12,8 +12,17 @@ def get_tools() -> list:
 
 
 def read_file(file_path: str) -> str:
-    with open(file_path) as file:
-        return file.read()
+    if not os.path.exists(file_path):
+        return f"Error: File or path '{file_path}' does not exist."
+    
+    if os.path.isdir(file_path):
+        return f"Error: '{file_path}' is a directory, not a file. Use bash 'ls' tool to list directory contents."
+    
+    try:
+        with open(file_path) as file:
+            return file.read()
+    except (PermissionError, IsADirectoryError) as e:
+        return f"Error reading file: {e}"
 
 
 def write_file(file_path: str, content: str) -> str:
